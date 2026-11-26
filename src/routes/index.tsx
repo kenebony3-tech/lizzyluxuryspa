@@ -27,25 +27,25 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <section className="container-lux grid items-center gap-10 pt-8 pb-16 md:grid-cols-[1.1fr_1fr] md:gap-16 md:pt-14 md:pb-24">
+      <section className="container-lux grid items-center gap-10 pt-8 pb-16 md:grid-cols-[1.1fr_1fr] md:gap-16 lg:gap-20 md:pt-14 md:pb-24">
         <Reveal>
-          <h1 className="text-[2.9rem] leading-[0.98] sm:text-6xl lg:text-[5.5rem]">Book a spa treatment at home <em className="text-gold-foreground/80">in minutes</em></h1>
-          <p className="mt-6 max-w-md text-lg text-muted-foreground">{site.TAGLINE.replace(/[[\]]/g, "")}. Or step into our calm sanctuary on Badore.</p>
-          <ul className="mt-7 space-y-2.5">
+          <h1 className="text-[2.9rem] leading-[0.98] sm:text-6xl lg:text-[clamp(2.75rem,5.5vw,6rem)]">Book a spa treatment at home <em className="text-gold-foreground/80">in minutes</em></h1>
+          <p className="mt-6 max-w-md text-lg text-muted-foreground lg:max-w-xl lg:text-xl">{site.TAGLINE.replace(/[[\]]/g, "")}. Or step into our calm sanctuary on Badore.</p>
+          <ul className="mt-7 space-y-2.5 lg:text-lg">
             {["Qualified & vetted therapists", "Book instantly on WhatsApp", "Free rescheduling"].map((t) => (
               <li key={t} className="flex items-center gap-3"><span className="grid h-6 w-6 place-items-center rounded-full bg-accent"><Check className="h-3.5 w-3.5" /></span>{t}</li>
             ))}
           </ul>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <BookButton location="home"><MessageCircle className="h-4 w-4" />Book a Home Session</BookButton>
-            <a href="#visit" className="btn btn-outline">Visit Our Spa</a>
+            <BookButton location="home" className="btn btn-gold lg:min-h-14 lg:px-8 lg:text-base"><MessageCircle className="h-4 w-4" />Book a Home Session</BookButton>
+            <a href="#visit" className="btn btn-outline lg:min-h-14 lg:px-8 lg:text-base">Visit Our Spa</a>
           </div>
           <p className="mt-7 flex items-center gap-3 text-sm"><Stars /><span><strong>{site.RATING}</strong> · {site.RATING_COUNT}</span></p>
         </Reveal>
         <Reveal delay={150} className="relative">
           <div className="absolute -top-4 -left-4 hidden h-full w-full rounded-[2.5rem] border border-gold md:block" aria-hidden />
           {/* Hero image slot — swap images.hero in src/config/site.ts (or replace with a <video>) */}
-          <img src={images.hero} alt="Therapist arriving at a client's home with a massage bed" width={1280} height={1536} fetchPriority="high" className="relative aspect-[4/5] w-full rounded-[2.5rem] object-cover" />
+          <img src={images.hero} alt="Therapist arriving at a client's home with a massage bed" width={1280} height={1536} fetchPriority="high" className="relative aspect-[4/5] w-full rounded-[2.5rem] object-cover lg:aspect-[5/6] lg:max-h-[85vh]" />
           <div className="absolute -bottom-5 left-5 rounded-2xl bg-card p-4 shadow-lg md:-left-8">
             <p className="eyebrow">Home sessions</p><p className="font-serif text-xl">{site.HOME_SERVICE_HOURS}</p>
           </div>
@@ -94,7 +94,7 @@ function Index() {
             <SectionHeading eyebrow="Signature treatments" title={<>Rituals for <em>body & mind</em></>} />
             <Link to="/treatments" className="mb-10 inline-flex items-center gap-2 text-sm font-medium md:mb-14">All treatments & prices <ArrowRight className="h-4 w-4" /></Link>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{signature.map((t, i) => <Reveal key={t.id} delay={(i % 3) * 100}><ServiceCard t={t} /></Reveal>)}</div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">{signature.map((t, i) => <Reveal key={t.id} delay={(i % 3) * 100}><ServiceCard t={t} /></Reveal>)}</div>
         </div>
       </section>
 
