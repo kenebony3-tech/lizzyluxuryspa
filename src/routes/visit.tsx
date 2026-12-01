@@ -30,8 +30,8 @@ function Page() {
           <div className="mt-6"><BookButton location="spa" direct>Book a Spa Session</BookButton></div>
         </Reveal>
         <Reveal delay={120} className="grid grid-cols-2 gap-4">
-          <img src={images.products} alt="Spa products" loading="lazy" className="aspect-square rounded-3xl object-cover" />
-          <img src={images.manicure} alt="Nail station" loading="lazy" className="aspect-square rounded-3xl object-cover" />
+          <img src={images.products} alt="Spa products" loading="lazy" className="aspect-square rounded-lg object-cover" />
+          <img src={images.manicure} alt="Nail station" loading="lazy" className="aspect-square rounded-lg object-cover" />
         </Reveal>
       </section>
       <VisitSpa image={images.massage} />

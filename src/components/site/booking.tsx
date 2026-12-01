@@ -4,6 +4,7 @@ import { Home, Building2, MessageCircle } from "lucide-react";
 import { packages, treatments } from "@/config/site";
 import { buildWhatsAppLink, type BookingLocation } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 type Prefill = { service?: string | undefined; location?: BookingLocation | undefined };
 const Ctx = createContext<{ open: (p?: Prefill) => void }>({ open: () => {} });
@@ -45,11 +46,11 @@ export function BookingProvider({ children }: { children: ReactNode }) {
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Where">
               {([["home", "At Home", Home], ["spa", "At Our Spa", Building2]] as const).map(([v, l, Icon]) => (
-                <button key={v} type="button" role="radio" aria-checked={location === v} onClick={() => setLocation(v)}
+                <Button variant="ghost" key={v} type="button" role="radio" aria-checked={location === v} onClick={() => setLocation(v)}
                   className={cn("flex min-h-14 items-center justify-center gap-2 rounded-xl border text-sm transition-colors",
                     location === v ? "border-gold bg-accent font-medium" : "border-input bg-card")}>
                   <Icon className="h-4 w-4" />{l}
-                </button>
+                </Button>
               ))}
             </div>
             <label className="block text-sm">Treatment or package
@@ -87,5 +88,5 @@ export function BookButton({ service, location, children, className = "btn btn-g
   if (direct) {
     return <a href={buildWhatsAppLink({ service, location })} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>;
   }
-  return <button type="button" className={className} onClick={() => open({ service, location })}>{children}</button>;
+  return <Button variant="ghost" type="button" className={className} onClick={() => open({ service, location })}>{children}</Button>;
 }

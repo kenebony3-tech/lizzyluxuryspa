@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { gallery, site } from "@/config/site";
@@ -28,7 +29,7 @@ function Page() {
       <section className="container-lux pt-12 pb-8 md:pt-20">
         <Reveal><p className="eyebrow mb-4">Gallery</p><h1 className="text-5xl md:text-7xl">Our <em>work</em></h1></Reveal>
         <div className="mt-8 flex gap-2 overflow-x-auto" role="tablist">
-          {cats.map((k) => <button key={k} role="tab" aria-selected={c === k} onClick={() => setC(k)} className={cn("min-h-11 shrink-0 rounded-full border px-4 text-sm", c === k ? "border-primary bg-primary text-primary-foreground" : "border-input")}>{k}</button>)}
+          {cats.map((k) => <Button variant="ghost" key={k} role="tab" aria-selected={c === k} onClick={() => setC(k)} className={cn("min-h-11 shrink-0 rounded-full border px-4 text-sm", c === k ? "border-primary bg-primary text-primary-foreground" : "border-input")}>{k}</Button>)}
         </div>
       </section>
       <section className="container-lux pb-12"><GalleryGrid key={c} items={gallery.filter((g) => c === "All" || g.category === c)} /></section>

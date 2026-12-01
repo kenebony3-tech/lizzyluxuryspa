@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { categories, formatNaira, images, site, treatments, type Category } from "@/config/site";
@@ -31,13 +32,13 @@ function Page() {
         <div className="sticky top-[4.5rem] z-20 -mx-5 mb-8 flex flex-col gap-3 border-b border-border bg-background/95 px-5 py-4 backdrop-blur md:flex-row md:items-center md:justify-between">
           <div className="flex gap-2 overflow-x-auto" role="tablist" aria-label="Categories">
             {(["All", ...categories] as const).map((c) => (
-              <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)}
-                className={cn("min-h-11 shrink-0 rounded-full border px-4 text-sm", cat === c ? "border-primary bg-primary text-primary-foreground" : "border-input")}>{c}</button>
+              <Button variant="ghost" key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)}
+                className={cn("min-h-11 shrink-0 rounded-full border px-4 text-sm", cat === c ? "border-primary bg-primary text-primary-foreground" : "border-input")}>{c}</Button>
             ))}
           </div>
           <div className="flex shrink-0 rounded-full border border-input p-1" role="radiogroup" aria-label="Pricing for">
             {(["home", "spa"] as const).map((v) => (
-              <button key={v} role="radio" aria-checked={at === v} onClick={() => setAt(v)} className={cn("min-h-10 rounded-full px-4 text-sm", at === v && "bg-gold text-gold-foreground font-medium")}>{v === "home" ? "At Home" : "At Spa"}</button>
+              <Button variant="ghost" key={v} role="radio" aria-checked={at === v} onClick={() => setAt(v)} className={cn("min-h-10 rounded-full px-4 text-sm", at === v && "bg-gold text-gold-foreground font-medium")}>{v === "home" ? "At Home" : "At Spa"}</Button>
             ))}
           </div>
         </div>

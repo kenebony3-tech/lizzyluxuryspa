@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
@@ -45,12 +46,12 @@ function Page() {
         </ul>
       </Reveal>
       <Reveal delay={120}>
-        <form onSubmit={submit} className="rounded-3xl border border-border bg-card p-7 md:p-9">
+        <form onSubmit={submit} className="rounded-lg border border-border bg-card p-7 md:p-9">
           <h2 className="text-3xl">Send a message</h2>
           <p className="mt-1 text-sm text-muted-foreground">This opens WhatsApp with your message ready to send.</p>
           <label className="mt-6 block text-sm">Name<input className={`${field} mt-1.5`} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} /></label>
           <label className="mt-4 block text-sm">Message<textarea required rows={5} className={`${field} mt-1.5`} value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={1000} /></label>
-          <button type="submit" className="btn btn-gold mt-6 w-full"><MessageCircle className="h-4 w-4" />Continue on WhatsApp</button>
+          <Button variant="ghost" type="submit" className="btn btn-gold mt-6 w-full"><MessageCircle className="h-4 w-4" />Continue on WhatsApp</Button>
         </form>
       </Reveal>
     </section>

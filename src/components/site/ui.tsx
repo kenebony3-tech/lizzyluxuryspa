@@ -17,10 +17,10 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
 
 export function SectionHeading({ eyebrow, title, intro, align = "left", light }: { eyebrow?: string; title: ReactNode; intro?: ReactNode; align?: "left" | "center"; light?: boolean }) {
   return (
-    <Reveal className={cn("mb-10 max-w-2xl md:mb-14", align === "center" && "mx-auto text-center")}>
-      {eyebrow && <p className={cn("eyebrow mb-4", light && "text-gold-soft")}>{eyebrow}</p>}
-      <h2 className="text-4xl leading-[1.05] md:text-6xl">{title}</h2>
-      {intro && <p className={cn("mt-5 text-base leading-relaxed md:text-lg", light ? "text-forest-foreground/75" : "text-muted-foreground")}>{intro}</p>}
+    <Reveal className={cn("mb-7 max-w-2xl md:mb-9", align === "center" && "mx-auto text-center")}>
+      {eyebrow && <p className={cn("eyebrow mb-3", light && "text-gold-soft")}>{eyebrow}</p>}
+      <h2 className="text-4xl leading-[1.05] md:text-5xl">{title}</h2>
+      {intro && <p className={cn("mt-4 text-base leading-relaxed", light ? "text-forest-foreground/75" : "text-muted-foreground")}>{intro}</p>}
     </Reveal>
   );
 }
@@ -35,18 +35,13 @@ export function Stars({ n = 5, className }: { n?: number; className?: string }) 
 
 export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; title: ReactNode; intro: ReactNode; image?: string }) {
   return (
-    <section className="container-lux grid items-center gap-10 pt-10 pb-14 md:grid-cols-2 md:pt-16 md:pb-20">
-      <Reveal>
+    <section className="page-cover border-b border-border">
+      {image && <img src={image} alt="" width={1280} height={720} fetchPriority="high" />}
+      <div className="container-lux"><Reveal className="cover-copy">
         <p className="eyebrow mb-4">{eyebrow}</p>
-        <h1 className="text-5xl leading-[1.02] md:text-7xl">{title}</h1>
+        <h1 className="text-5xl leading-[1.02] md:text-6xl">{title}</h1>
         <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">{intro}</p>
-      </Reveal>
-      {image && (
-        <Reveal delay={150} className="relative">
-          <div className="absolute -right-3 -bottom-3 hidden h-full w-full rounded-[2rem] border border-gold md:block" aria-hidden />
-          <img src={image} alt="" width={1280} height={960} className="relative aspect-[4/3] w-full rounded-[2rem] object-cover" />
-        </Reveal>
-      )}
+      </Reveal></div>
     </section>
   );
 }

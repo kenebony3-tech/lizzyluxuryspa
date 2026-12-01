@@ -31,3 +31,4 @@ use the editor.
 
 - All business content (prices, services, contact, hours) lives in `src/config/site.ts`; pages read from it so the owner edits one file.
 - Booking links are built only via `buildWhatsAppLink` in `src/lib/whatsapp.ts` so message format stays consistent.
+- Shared site components and semantic CSS tokens own the visual system; homepage compact variants reuse the same booking and content components so all pages stay consistent.

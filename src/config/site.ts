@@ -2,7 +2,8 @@
  * ALL business content lives here. Edit this one file to update the site.
  * Images: swap the imports below for your own photos (or paste https URLs).
  */
-import heroImg from "@/assets/hero-home-visit.jpg";
+import heroAsset from "@/assets/lizzy-home-welcome.webp.asset.json";
+const heroImg = heroAsset.url;
 import interiorImg from "@/assets/spa-interior.jpg";
 import facialImg from "@/assets/facial.jpg";
 import productsImg from "@/assets/products.jpg";
@@ -15,6 +16,7 @@ export const images = { hero: heroImg, interior: interiorImg, facial: facialImg,
 export const site = {
   BUSINESS_NAME: "Lizzy Luxury Spa",
   TAGLINE: "Five-star wellness delivered to your door",
+  FOOTER_TAGLINE: "Relax • Rejuvenate • Glow",
   WHATSAPP_NUMBER: "2348058513551", // international format, no +
   PHONE: "+234 805 851 3551",
   EMAIL: "lizygold@gmail.com",
@@ -28,7 +30,7 @@ export const site = {
   ],
   HOME_SERVICE_HOURS: "Daily, 8:00am – 9:00pm",
   HOME_VISIT_FEE: 5000,
-  ANNOUNCEMENT: "Free rescheduling · Book via WhatsApp 8am–9pm",
+  ANNOUNCEMENT: "Free rescheduling. Chat on WhatsApp.",
   RATING: "4.9",
   RATING_COUNT: "200+ happy clients",
   MAP_EMBED: "https://www.google.com/maps?q=Unity+Estate+Badore+Ajah+Lagos&output=embed",
@@ -71,7 +73,7 @@ export const treatments: Treatment[] = [
     description: "Soak, shape and polish, finished with a soothing hand and foot massage.",
     includes: ["Rose petal soak", "Cuticle care", "Polish of choice", "Hand & foot massage"],
     options: [{ minutes: 60, price: 18000 }, { minutes: 90, price: 25000 }] },
-  { id: "couples", name: "Couples Retreat", category: "Couples", image: interiorImg, signature: true,
+  { id: "couples", name: "Couples Retreat", category: "Couples", image: massageImg, signature: true,
     description: "Side-by-side massage for two, with candles and quiet music.",
     includes: ["Two therapists", "Candle & music setup", "Choice of oils"],
     options: [{ minutes: 60, price: 48000 }, { minutes: 90, price: 68000 }] },
@@ -100,10 +102,10 @@ export const testimonials = [
 ];
 
 export const team = [
-  { name: "[Therapist Name]", specialty: "Massage & body therapy", years: 8, image: therapistImg },
-  { name: "[Therapist Name]", specialty: "Advanced facials", years: 6, image: therapistImg },
-  { name: "[Therapist Name]", specialty: "Nail care & pedicure", years: 5, image: therapistImg },
-  { name: "[Therapist Name]", specialty: "Hot stone & couples", years: 10, image: therapistImg },
+  { specialty: "Massage & body therapy", image: therapistImg },
+  { specialty: "Facials & skincare", image: therapistImg },
+  { specialty: "Nail care & pedicure", image: therapistImg },
+  { specialty: "Hot stone & couples", image: therapistImg },
 ];
 
 export type GalleryItem = { id: string; type: "image" | "video"; src: string; poster?: string; alt: string; category: "Massage" | "Facials" | "Nails" | "Spa" | "Home visits" };
@@ -136,11 +138,10 @@ export const safety = [
 ];
 
 export const nav = [
-  { to: "/home-service", label: "Home Service" },
-  { to: "/treatments", label: "Treatments" },
+  { to: "/", label: "Home" },
+  { to: "/treatments", label: "Services" },
   { to: "/packages", label: "Packages" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/visit", label: "Visit Our Spa" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
