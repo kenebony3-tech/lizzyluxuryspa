@@ -36,7 +36,7 @@ function Page() {
                 className={cn("min-h-11 shrink-0 rounded-full border px-4 text-sm", cat === c ? "border-primary bg-primary text-primary-foreground" : "border-input")}>{c}</Button>
             ))}
           </div>
-          <div className="flex shrink-0 rounded-full border border-input p-1" role="radiogroup" aria-label="Pricing for">
+          <div className="flex w-fit shrink-0 rounded-full border border-input p-1" role="radiogroup" aria-label="Pricing for">
             {(["home", "spa"] as const).map((v) => (
               <Button variant="ghost" key={v} role="radio" aria-checked={at === v} onClick={() => setAt(v)} className={cn("min-h-10 rounded-full px-4 text-sm", at === v && "bg-gold text-gold-foreground font-medium")}>{v === "home" ? "At Home" : "At Spa"}</Button>
             ))}

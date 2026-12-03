@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Flower2, Menu, MessageCircle, Instagram, Facebook, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { nav, serviceAreas, site } from "@/config/site";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { cn } from "@/lib/utils";
 import { BookButton } from "./booking";
 
 export function Logo() {
@@ -34,9 +35,16 @@ export function SiteHeader() {
   </>;
 }
 export function WhatsAppFloat() {
+  const [showBar, setShowBar] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShowBar(window.scrollY > window.innerHeight * 0.75);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return <>
     <Button asChild variant="spa" size="icon" className="wa-pulse fixed right-4 bottom-24 z-40 h-12 w-12 rounded-full !p-0 shadow-lg md:bottom-6"><a href={buildWhatsAppLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><MessageCircle className="h-5 w-5" /></a></Button>
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 p-3 backdrop-blur md:hidden"><Button asChild variant="gold" className="w-full"><a href={buildWhatsAppLink({location:"home"})} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" />Book Home Session on WhatsApp</a></Button></div>
+    <div className={cn("fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 p-3 backdrop-blur transition-transform duration-300 md:hidden", showBar ? "translate-y-0" : "translate-y-full")}><Button asChild variant="gold" className="w-full"><a href={buildWhatsAppLink({location:"home"})} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" />Book Home Session on WhatsApp</a></Button></div>
   </>;
 }
 export function SiteFooter() {

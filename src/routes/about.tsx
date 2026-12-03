@@ -26,7 +26,7 @@ const values = [
 function Page() {
   return (
     <>
-      <PageHero eyebrow="About us" title={<>Care, <em>brought to you</em></>} intro="[Brand story placeholder] We started with one belief: real rest shouldn't require traffic. So we bring the spa to you." image={images.therapist} />
+      <PageHero eyebrow="About us" title={<>Care, <em>brought to you</em></>} intro="We started with one belief: real rest shouldn't require traffic. So we bring the spa to you." image={images.therapist} />
       <section className="container-lux grid gap-6 pb-20 md:grid-cols-3">
         {values.map((v, i) => <Reveal key={v.t} delay={i * 100} className="rounded-lg border border-border bg-card p-8"><h3 className="text-3xl"><em>{v.t}</em></h3><p className="mt-3 text-muted-foreground">{v.d}</p></Reveal>)}
       </section>

@@ -153,7 +153,7 @@ export function GalleryGrid({ items = gallery }: { items?: GalleryItem[] }) {
 
 export function HomeServiceIncluded() {
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid items-start gap-6 md:grid-cols-2">
       <Reveal className="rounded-lg bg-forest p-8 text-forest-foreground">
         <h3 className="text-3xl">We bring</h3>
         <ul className="mt-5 space-y-3">{homeServiceIncludes.map((i) => <li key={i} className="flex gap-3"><Check className="h-5 w-5 shrink-0 text-gold" />{i}</li>)}</ul>
